@@ -1,102 +1,139 @@
-# Treinamento CTF - Verificador Paralelo de ZIP & Gerador de Wordlists
-
-Projeto em Python para geração de wordlists temáticas (estilo CeWL) e verificação rápida de arquivos `.zip` protegidos com **ZipCrypto**  e treinamento de segurança.
-
-## Estrutura do Projeto
+# 🏴‍☠️ Treinamento - ZipCrypto Engine & Wordlist Builder ⚡
 
 ```text
-treinamento/
-├── main.py                  # CLI principal (executa a busca nos alvos de targets/)
-├── build_wordlist.py        # CLI para gerar wordlists temáticas em wordlists/
-├── requirements.txt         # Dependências Python do projeto
-├── .gitignore               # Ignora caches (__pycache__) e arquivos extraídos (output/)
-├── src/
-│   ├── __init__.py          # Inicialização do pacote src
-│   ├── zip_engine.py        # Motor paralelo em Numba + validação zlib/CRC32
-│   └── wordlist_builder.py  # Coletor web, normalizador e gerador de lotes/mutações
-├── targets/
-│   └── doctorFernando.zip   # Arquivo de exemplo do desafio
-├── wordlists/
-│   └── medicina.txt         # Wordlist temática gerada previamente
-└── output/                  # Pasta criada automaticamente com os arquivos extraídos
+  ______ ____  ______   _____  ____   ____  __    _____
+ /_  __// __ \/ ____/  /_  _/ / __ \ / __ \/ /   / ___/
+  / /  / /_/ / __/      / /  / / / // / / / /    \__ \ 
+ / /  / _, _/ /___     / /  / /_/ // /_/ / /___ ___/ / 
+/_/  /_/ |_/_____/    /_/   \____/ \____/_____//____/  
+   [ ZipCrypto Parallel Engine • Numba JIT • CeWL ]
 ```
 
-## Pré-requisitos
-
-- **Python 3.10+** (testado no Python 3.14)
-- **pip**
-
-Instale as dependências:
-
-```powershell
-pip install -r requirements.txt
-```
-
-> Na primeira execução, o **Numba** compila o kernel paralelo para código nativo e salva em cache (`__pycache__`). As execuções seguintes iniciam quase instantaneamente.
+> [!TIP]
+> **Bora pra cima!** Esse projeto é o nosso kit de treinamento pra desafios de **CTF / Hacker** envolvendo arquivos `.zip` trancados com senha. A ideia aqui é zero enrolação: joga o alvo numa pasta, a wordlist noutra, e deixa o motor paralelo em Python + Numba fazer o trabalho pesado na CPU. 🚀
 
 ---
 
-## Como Executar
+## 📂 Mapa do Arsenal (Estrutura do Repo)
 
-### 1. Rodar direto no desafio já configurado
-O projeto já inclui o alvo `targets/doctorFernando.zip` e a wordlist `wordlists/medicina.txt`. Basta executar:
+```text
+treinamento/
+├── 🎯 targets/
+│   └── doctorFernando.zip   # Alvo de treino (Desafio Cyber Wardens)
+├── 🧠 wordlists/
+│   └── medicina.txt         # Wordlist temática gerada estilo CeWL
+├── 📦 output/               # Loot extraído automaticamente quando acha a senha
+├── ⚙️ src/
+│   ├── __init__.py          # Inicialização do pacote
+│   ├── zip_engine.py        # Motor paralelo em Numba + validação zlib/CRC32
+│   └── wordlist_builder.py  # Coletor web (CeWL), normalizador e mutações
+├── 🚀 main.py               # Script principal: lê targets/ + wordlists/ e ataca
+├── 🕷️ build_wordlist.py     # Spider simples pra montar wordlists por tema
+├── 📋 requirements.txt      # Dependências do ambiente
+└── 🙈 .gitignore            # Deixa cache e loot fora do Git
+```
+
+---
+
+## 🛠️ Setup Rápido (Sem Mistério)
+
+Você só precisa de **Python 3.10+** e `pip` instalado. Clone o repo, entre na pasta e instale as dependências:
+
+```powershell
+git clone https://github.com/borgelevisberg17/treinamento.git
+cd treinamento
+pip install -r requirements.txt
+```
+
+> [!NOTE]
+> Na **primeira** vez que você rodar, o **Numba** vai compilar a função crítica pra código nativo de CPU e guardar em cache (`__pycache__`). Da segunda vez em diante, já arranca no talo! ⚡
+
+---
+
+## 🚀 Hora do Show — Como Executar
+
+### 1️⃣ Modo automático (já testando o desafio do Dr. Fernando)
+O repo já vem pronto com `targets/doctorFernando.zip` e `wordlists/medicina.txt`. Só mandar ver:
 
 ```powershell
 python main.py
 ```
 
-Quando a senha é encontrada, ela é exibida no terminal e o conteúdo do ZIP é extraído automaticamente para `output/<nome_do_zip>/`.
+Saída esperada no terminal:
 
-### 2. Gerar ou atualizar uma wordlist temática (estilo CeWL)
-Para gerar `wordlists/medicina.txt` a partir da lista padrão de artigos médicos da Wikipédia (PT/EN):
+```text
+[TARGET] targets\doctorFernando.zip | Wordlists: ['medicina.txt']
+[FOUND] doctorFernando.zip -> 'respiratorio' (23,213 testadas em 8.38s)
+[EXTRACTED] 1 arquivo(s) salvo(s) em output\doctorFernando
+```
+
+O conteúdo já cai direto dentro de `output/doctorFernando/` pra você ler o loot! 💎
+
+---
+
+### 2️⃣ Montando sua própria Wordlist estilo CeWL (`build_wordlist.py`)
+Sabe quando o desafio dá aquela dica marota do tema da senha (tipo *"o alvo é médico"* ou *"trabalha com redes"*)? Em vez de queimar tempo com wordlist genérica gigante, você gera uma lista cirúrgica puxando termos da web:
+
+**Gerar/atualizar a lista padrão de medicina:**
 
 ```powershell
 python build_wordlist.py
 ```
 
-Para gerar uma wordlist de outro assunto usando URLs personalizadas:
+**Gerar uma wordlist pra qualquer outro tema usando URLs customizadas:**
 
 ```powershell
-python build_wordlist.py -o wordlists/meu_tema.txt -u "https://pt.wikipedia.org/wiki/Seguran%C3%A7a_da_informa%C3%A7%C3%A3o" -u "https://en.wikipedia.org/wiki/Computer_security"
+python build_wordlist.py -o wordlists/redes.txt -u "https://pt.wikipedia.org/wiki/Redes_de_computadores" -u "https://en.wikipedia.org/wiki/Computer_network"
 ```
 
-Opções disponíveis em `build_wordlist.py`:
-- `-o`, `--out`: caminho do arquivo `.txt` de saída (padrão: `wordlists/medicina.txt`)
-- `-u`, `--url`: URL para extrair termos (pode repetir a flag várias vezes)
-- `--min-len`: tamanho mínimo das palavras capturadas (padrão: `3`)
-- `--max-len`: tamanho máximo das palavras capturadas (padrão: `32`)
+🔧 **Flags do `build_wordlist.py`:**
+| Flag | O que faz | Padrão |
+| :--- | :--- | :--- |
+| `-o`, `--out` | Onde salvar o `.txt` gerado | `wordlists/medicina.txt` |
+| `-u`, `--url` | URL para raspar palavras (pode repetir várias vezes) | Lista médica PT/EN |
+| `--min-len` | Tamanho mínimo das palavras | `3` |
+| `--max-len` | Tamanho máximo das palavras | `32` |
 
-### 3. Executar `main.py` em novos desafios
-Para testar novos arquivos no futuro:
-1. Coloque o arquivo `.zip` dentro da pasta `targets/`.
-2. Coloque ou gere sua wordlist `.txt` dentro da pasta `wordlists/`.
-3. Execute:
+---
 
-```powershell
-python main.py
-```
+### 3️⃣ Atacando novos desafios com o `main.py`
+Nos próximos desafios, o fluxo é sempre o mesmo:
+1. Joga o `.zip` novo dentro de `targets/` 🎯
+2. Joga ou gera a wordlist `.txt` dentro de `wordlists/` 🧠
+3. Roda `python main.py` ⚡
 
-Opções disponíveis em `main.py`:
-- `-t`, `--target`: especifica um `.zip` específico (padrão: todos em `targets/*.zip`)
-- `-w`, `--wordlist`: especifica uma `.txt` específica (padrão: todas em `wordlists/*.txt`)
-- `-o`, `--output`: pasta de destino da extração (padrão: `output/`)
-- `--no-extract`: apenas exibe a senha encontrada sem extrair os arquivos
-- `--mutate`: gera variações de caixa (`lower`, `Capitalize`, `UPPER`, sem acento) e sufixos comuns (`1`, `123`, `1234`, `2024`, `2025`, `2026`, `!`, `@`, `01`)
-- `--batch-size`: tamanho do lote enviado ao motor paralelo (padrão: `250000`)
-
-Exemplo especificando alvo, wordlist e mutações:
+Se a palavra pura não bater, liga o modo **mutação** (`--mutate`) pra testar variações de maiúsculas/minúsculas, sem acento e sufixos clássicos (`1`, `123`, `1234`, `2024`, `2025`, `2026`, `!`, `@`, `01`):
 
 ```powershell
 python main.py --target targets/doctorFernando.zip --wordlist wordlists/medicina.txt --mutate
 ```
 
+🔧 **Flags do `main.py`:**
+| Flag | O que faz | Padrão |
+| :--- | :--- | :--- |
+| `-t`, `--target` | Escolhe um `.zip` específico | Todos em `targets/*.zip` |
+| `-w`, `--wordlist` | Escolhe uma `.txt` específica | Todas em `wordlists/*.txt` |
+| `-o`, `--output` | Pasta onde extrair os arquivos | `output/` |
+| `--no-extract` | Só mostra a senha no terminal, sem extrair | Desativado |
+| `--mutate` | Ativa variações de caixa + sufixos comuns | Desativado |
+| `--batch-size` | Quantas senhas mandar por lote pro motor | `250000` |
+
 ---
 
-## Como Funciona Internamente
+## 🧠 Por Baixo do Capô (Pra Explicar na Banca / Comunidade)
 
-1. **Coleta e normalização (`src/wordlist_builder.py`):** baixa as páginas em paralelo (`ThreadPoolExecutor`), remove tags HTML/scripts, extrai palavras dentro da faixa de tamanho configurada, gera versões com e sem acento e salva sem duplicatas.
-2. **Leitura do cabeçalho ZIP (`src/zip_engine.py`):** analisa o cabeçalho local da menor entrada criptografada, extrai os 12 bytes de cabeçalho ZipCrypto, o `check_byte` (`mtime` ou `CRC`) e os dados compactados.
-3. **Filtro paralelo com Numba (`_check_batch_kernel`):** envia lotes empacotados via NumPy para rodar em todos os núcleos da CPU (`@njit(parallel=True)`), descartando rapidamente senhas que não batem com o `check_byte` nem com o cabeçalho Deflate.
-4. **Validação exata (`_verify_full_entry`):** apenas os candidatos aprovados no filtro rápido passam por descompressão completa (`zlib`) e checagem de tamanho + `CRC32`, eliminando falsos positivos.
+Como esse motor consegue ser rápido mesmo escrito em Python? O segredo está no pipeline em 4 etapas:
 
-> **Observação:** o motor acelerado foi projetado para arquivos ZIP com criptografia **ZipCrypto** tradicional. Arquivos com criptografia AES (`compress_type == 99`) são detectados e sinalizados com erro explícito.
+1. **🕷️ OSINT / Wordlist estilo CeWL (`src/wordlist_builder.py`):**
+   Baixa as páginas em paralelo (`ThreadPoolExecutor`), limpa o HTML/JS/CSS, extrai tokens com regex e gera versões com e sem acento (`strip_accents`) sem duplicatas.
+2. **🔍 Reconhecimento do ZIP (`parse_zip_target` em `src/zip_engine.py`):**
+   Lê os metadados binários da menor entrada criptografada do `.zip`, pegando os **12 bytes** de cabeçalho do **ZipCrypto**, o `check_byte` (`mtime` ou `CRC`) e os bytes comprimidos.
+3. **⚡ Filtro Paralelo na CPU (`_check_batch_kernel` com NumPy + Numba):**
+   - O **NumPy** empacota todas as senhas do lote num bloco contínuo de bytes na memória.
+   - O **Numba** (`@njit(parallel=True)`) compila o algoritmo ZipCrypto pra código de máquina nativo e distribui em todos os núcleos da CPU (`prange`).
+   - Ele checa o `check_byte` (que já derruba **255 de cada 256** senhas erradas) e ainda verifica se o 1º byte de **Deflate** não tem `BTYPE == 3` (inválido), eliminando >99,7% do lixo antes de descomprimir qualquer coisa!
+4. **🔐 Confirmação Zero Falsos Positivos (`_verify_full_entry`):**
+   Só os poucos candidatos que passam pelo filtro rápido vão pra descompressão real (`zlib`) e validação de tamanho + **CRC32**. Bateu o CRC32 e o tamanho original? Senha 100% confirmada e loot extraído! 🎯
+
+> [!IMPORTANT]
+> Esse motor foi feito sob medida para arquivos ZIP com criptografia **ZipCrypto** tradicional. Se um desafio vier com **AES** (`compress_type == 99`), o próprio script já detecta e avisa na hora.
