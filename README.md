@@ -35,7 +35,7 @@ treinamento/
 
 ---
 
-## 🛠️ Setup Rápido (Sem Mistério)
+## 🛠️ Setup Rápido 
 
 Você só precisa de **Python 3.10+** e `pip` instalado. Clone o repo, entre na pasta e instale as dependências:
 
@@ -46,7 +46,7 @@ pip install -r requirements.txt
 ```
 
 > [!NOTE]
-> Na **primeira** vez que você rodar, o **Numba** vai compilar a função crítica pra código nativo de CPU e guardar em cache (`__pycache__`). Da segunda vez em diante, já arranca no talo! ⚡
+> Na **primeira** vez que você rodar, o **Numba** vai compilar a função crítica pra código nativo de CPU e guardar em cache (`__pycache__`). Da segunda vez em diante, já arranca bem rapido! ⚡
 
 ---
 
@@ -72,7 +72,7 @@ O conteúdo já cai direto dentro de `output/doctorFernando/` pra você ler o lo
 ---
 
 ### 2️⃣ Montando sua própria Wordlist estilo CeWL (`build_wordlist.py`)
-Sabe quando o desafio dá aquela dica marota do tema da senha (tipo *"o alvo é médico"* ou *"trabalha com redes"*)? Em vez de queimar tempo com wordlist genérica gigante, você gera uma lista cirúrgica puxando termos da web:
+Sabe quando o desafio dá aquela dica do tema da senha (tipo *"o alvo é médico"* ou *"trabalha com redes"*)? Em vez de queimar tempo com wordlist genérica gigante, você gera uma lista bem pensada puxando termos da web:
 
 **Gerar/atualizar a lista padrão de medicina:**
 
@@ -97,12 +97,11 @@ python build_wordlist.py -o wordlists/redes.txt -u "https://pt.wikipedia.org/wik
 ---
 
 ### 3️⃣ Atacando novos desafios com o `main.py`
-Nos próximos desafios, o fluxo é sempre o mesmo:
 1. Joga o `.zip` novo dentro de `targets/` 🎯
 2. Joga ou gera a wordlist `.txt` dentro de `wordlists/` 🧠
 3. Roda `python main.py` ⚡
 
-Se a palavra pura não bater, liga o modo **mutação** (`--mutate`) pra testar variações de maiúsculas/minúsculas, sem acento e sufixos clássicos (`1`, `123`, `1234`, `2024`, `2025`, `2026`, `!`, `@`, `01`):
+Se a palavra pura não bater, usa a **mutação** (`--mutate`) pra testar variações de maiúsculas/minúsculas, sem acento e sufixos clássicos, tu pode adicionar outros no wordlist_builder.py (`1`, `123`, `1234`, `2024`, `2025`, `2026`, `!`, `@`, `01`):
 
 ```powershell
 python main.py --target targets/doctorFernando.zip --wordlist wordlists/medicina.txt --mutate
@@ -120,12 +119,12 @@ python main.py --target targets/doctorFernando.zip --wordlist wordlists/medicina
 
 ---
 
-## 🧠 Por Baixo do Capô (Pra Explicar na Banca / Comunidade)
+## 🧠 Por Baixo dopano
 
 Como esse motor consegue ser rápido mesmo escrito em Python? O segredo está no pipeline em 4 etapas:
 
 1. **🕷️ OSINT / Wordlist estilo CeWL (`src/wordlist_builder.py`):**
-   Baixa as páginas em paralelo (`ThreadPoolExecutor`), limpa o HTML/JS/CSS, extrai tokens com regex e gera versões com e sem acento (`strip_accents`) sem duplicatas.
+   Baixa as páginas em paralelo (`ThreadPoolExecutor`), limpa o HTML/JS/CSS, extrai tokens com regex e gera versões com e sem acento (`strip_accents`) sem duplicadas.
 2. **🔍 Reconhecimento do ZIP (`parse_zip_target` em `src/zip_engine.py`):**
    Lê os metadados binários da menor entrada criptografada do `.zip`, pegando os **12 bytes** de cabeçalho do **ZipCrypto**, o `check_byte` (`mtime` ou `CRC`) e os bytes comprimidos.
 3. **⚡ Filtro Paralelo na CPU (`_check_batch_kernel` com NumPy + Numba):**
@@ -136,4 +135,5 @@ Como esse motor consegue ser rápido mesmo escrito em Python? O segredo está no
    Só os poucos candidatos que passam pelo filtro rápido vão pra descompressão real (`zlib`) e validação de tamanho + **CRC32**. Bateu o CRC32 e o tamanho original? Senha 100% confirmada e loot extraído! 🎯
 
 > [!IMPORTANT]
-> Esse motor foi feito sob medida para arquivos ZIP com criptografia **ZipCrypto** tradicional. Se um desafio vier com **AES** (`compress_type == 99`), o próprio script já detecta e avisa na hora.
+> Esse motor foi feito sob medida para arquivos ZIP com criptografia **ZipCrypto** tradicional. Se o arquivo vier com **AES** (`compress_type == 99`), o próprio script já detecta e avisa na hora.
+> Caso queira contribuir, faça um fork, pull resquest que se for bom, aprovo
