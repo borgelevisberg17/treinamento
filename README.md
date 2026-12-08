@@ -137,3 +137,12 @@ Como esse motor consegue ser rápido mesmo escrito em Python? O segredo está no
 > [!IMPORTANT]
 > Esse motor foi feito sob medida para arquivos ZIP com criptografia **ZipCrypto** tradicional. Se o arquivo vier com **AES** (`compress_type == 99`), o próprio script já detecta e avisa na hora.
 > Caso queira contribuir, faça um fork, pull resquest que se for bom, aprovo
+
+---
+
+## 📜 Licença & Termos de Uso
+
+Este projeto está licenciado sob a **MIT License** — confira os detalhes em [LICENSE](LICENSE).
+
+> [!CAUTION]
+> Ferramenta criada **exclusivamente para fins educacionais, treinos de CTF e testes em arquivos próprios ou autorizados**. Use com responsabilidade! 🛡️
