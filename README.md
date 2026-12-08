@@ -145,4 +145,4 @@ Como esse motor consegue ser rápido mesmo escrito em Python? O segredo está no
 Este projeto está licenciado sob a **MIT License** — confira os detalhes em [LICENSE](LICENSE).
 
 > [!CAUTION]
-> Ferramenta criada **exclusivamente para fins educacionais, treinos de CTF e testes em arquivos próprios ou autorizados**. Use com responsabilidade! 🛡️
+> Ferramenta criada **exclusivamente para fins educacionais, treinos e testes em arquivos próprios ou autorizados**. Use com responsabilidade! 🛡️
