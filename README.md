@@ -50,7 +50,7 @@ pip install -r requirements.txt
 
 ---
 
-## 🚀 Hora do Show — Como Executar
+## 🚀 Hora do Show - Como Executar
 
 ### 1️⃣ Modo automático (já testando o desafio do Dr. Fernando)
 O repo já vem pronto com `targets/doctorFernando.zip` e `wordlists/medicina.txt`. Só mandar ver:
