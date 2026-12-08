@@ -1,0 +1,8 @@
+# Dependências obrigatórias do motor paralelo ZipCrypto
+numpy
+numba
+
+# Dependências opcionais para futuras expansões (ex.: ZIP AES ou scraping avançado)
+pyzipper
+requests
+beautifulsoup4

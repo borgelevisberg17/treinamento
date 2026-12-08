@@ -1,0 +1,6 @@
+# Cache e bytecode gerados pelo Python e pelo Numba
+__pycache__/
+*.py[cod]
+
+# Arquivos extraídos após a verificação bem-sucedida
+output/
