@@ -1,6 +1,6 @@
 # Treinamento CTF - Verificador Paralelo de ZIP & Gerador de Wordlists
 
-Projeto em Python para geração de wordlists temáticas (estilo CeWL) e verificação rápida de arquivos `.zip` protegidos com **ZipCrypto** em desafios de CTF e treinamento de segurança.
+Projeto em Python para geração de wordlists temáticas (estilo CeWL) e verificação rápida de arquivos `.zip` protegidos com **ZipCrypto**  e treinamento de segurança.
 
 ## Estrutura do Projeto
 
