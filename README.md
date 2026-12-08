@@ -1,4 +1,4 @@
-# 🏴‍☠️ Treinamento - ZipCrypto Engine & Wordlist Builder ⚡
+# 🏴‍☠️ ZipCrypto Engine & Wordlist Builder ⚡
 
 ```text
   ______ ____  ______   _____  ____   ____  __    _____
